@@ -8,6 +8,22 @@ import { cleanup, render, renderHook, screen, waitFor } from "../src/index.ts";
 
 afterEach(cleanup);
 
+await test("waitFor retries a failed assertion and returns the updated greeting", async () => {
+  const view = await render(GreetingCard, { inputs: { name: "Ada" } });
+  let attempts = 0;
+
+  const greeting = await waitFor(async ({ bind }) => {
+    assert.strictEqual(typeof bind, "function");
+    const text = screen.getByRole("heading").textContent;
+    if (++attempts === 1) await view.rerender({ name: "Grace" });
+    assert.strictEqual(text, "Hello Grace");
+    return text;
+  });
+
+  assert.strictEqual(attempts, 2);
+  assert.strictEqual(greeting, "Hello Grace");
+});
+
 await test("rerender propagates updated signal input to the DOM", async () => {
   const view = await render(GreetingCard, {
     inputs: { name: "Ada" },
