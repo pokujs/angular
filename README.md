@@ -122,7 +122,7 @@ and this package verifies current support through Angular 21.
 
 | Package     | Supported range |
 | ----------- | :-------------: |
-| `poku`      |    `>=4.1.0`    |
+| `poku`      |    `>=4.6.0`    |
 | `happy-dom` |     `>=20`      |
 | `jsdom`     |     `>=22`      |
 
