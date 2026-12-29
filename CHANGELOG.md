@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0](https://github.com/pokujs/angular/compare/angular-v1.0.0...angular-v2.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* The adapter now requires Poku 4.6.0 or later.
+
+### Features
+
+* use DOM 2 for assertion formatting and polling ([#6](https://github.com/pokujs/angular/issues/6)) ([d607f6a](https://github.com/pokujs/angular/commit/d607f6a8d009a7693972a2a9ec38da9af4adb9d1))
+
 ## [1.0.0] - 2026-10-22
 
 ### Added
