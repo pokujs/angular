@@ -26,11 +26,12 @@ Enjoying **Poku**? [Give him a star to show your support](https://github.com/wel
 ### Install
 
 ```bash
-npm i -D poku @pokujs/angular
+npm i -D poku tsx @pokujs/angular
 ```
 
 This package is intended for Angular workspaces that already depend on Angular.
 Supported Angular majors are `18.x`, `19.x`, `20.x`, and `21.x`.
+On Node.js, install `tsx` in the project root for both isolation modes.
 
 Required Angular peers:
 
@@ -67,6 +68,8 @@ npm i -D jsdom
 
 ### Enable the Plugin
 
+These examples use ES modules (`"type": "module"` in `package.json`).
+
 ```js
 // poku.config.js
 import { defineConfig } from "poku";
@@ -87,12 +90,24 @@ export default defineConfig({
 // tests/counter.test.ts
 import { afterEach, assert, test } from "poku";
 import { cleanup, fireEvent, render, screen } from "@pokujs/angular";
-import { CounterButton } from "./CounterButton.ts";
+import { Component } from "@angular/core";
+
+@Component({
+  standalone: true,
+  selector: "app-counter",
+  template: `
+    <h1>Count: {{ count }}</h1>
+    <button (click)="count = count + 1">Increment</button>
+  `,
+})
+class CounterButton {
+  count = 1;
+}
 
 afterEach(cleanup);
 
 await test("increments the counter", async () => {
-  await render(CounterButton, { inputs: { initialCount: 1 } });
+  await render(CounterButton);
 
   assert.strictEqual(screen.getByRole("heading").textContent, "Count: 1");
 
@@ -101,6 +116,10 @@ await test("increments the counter", async () => {
   assert.strictEqual(screen.getByRole("heading").textContent, "Count: 2");
 });
 ```
+
+Run `npx poku tests`. If your components use field decorators such as
+`@Input()`, enable `experimentalDecorators` in the `tsconfig.json` that
+includes the tests and components.
 
 ---
 

@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - ".github/workflows/ci_framework-majors.yml"
+      - "tools/test-consumer.sh"
+      - "README.md"
       - "src/**"
       - "tests/**"
       - "run.test.ts"
@@ -14,6 +16,8 @@ on:
   pull_request:
     paths:
       - ".github/workflows/ci_framework-majors.yml"
+      - "tools/test-consumer.sh"
+      - "README.md"
       - "src/**"
       - "tests/**"
       - "run.test.ts"
@@ -51,3 +55,7 @@ jobs:
 
       - name: 🔬 Angular ${{ matrix.angular-major }}
         run: npm run test:major:${{ matrix.angular-major }}
+
+      - name: Build and test the packed quickstart
+        if: matrix.angular-major == '21'
+        run: bash tools/test-consumer.sh
